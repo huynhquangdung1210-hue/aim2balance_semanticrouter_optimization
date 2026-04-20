@@ -1,0 +1,391 @@
+model_list:
+  # ------------------
+  # 1. A2B-SmartRouter
+  # ------------------
+  - model_name: A2B-SmartRouter
+    litellm_params:
+      model: auto_router/A2B-SmartRouter
+      auto_router_config: |
+        {
+          "routes": [
+            {
+              "name": "requesty-claude-sonnet-4-5-eu",
+              "use_case": "Agent & Tools",
+              "utterances": [
+                "web search", "google this", "find current price", "latest news", "search for", "find information",
+                "generate image", "draw a", "create a picture", "visualize this", "render an image",
+                "check weather", "browse the web", "look up", "research report", "find flights", "book a",
+                "use tool", "function call", "api request", "execute command", "mcp", "model context protocol",
+                "what do you see", "describe this image", "analyze this picture", "what's in this image", "explain this image",
+                "identify objects", "read this image", "what does this show", "image analysis", "vision task"
+              ],
+              "description": "INTENT: User wants to DO something (search, draw, execute, analyze images). Needs high-reliability tool calling and vision capabilities.",
+              "score_threshold": 0.25
+            },
+            {
+              "name": "hf-Qwen/Qwen3-Coder-480B-A35B-Instruct",
+              "use_case": "Deep Engineering",
+              "utterances": [
+                "refactor", "debug", "fix this bug", "optimize code", "system architecture", "react hook",
+                "race condition", "memory leak", "typescript type", "database migration", "sql query optimization",
+                "kubernetes config", "dockerfile", "analyze this codebase", "explain this repository",
+                "convert java to python", "write a test suite", "complex regex", "aws infrastructure", "terraform"
+              ],
+              "description": "INTENT: User wants to BUILD or FIX complex software. Needs deep context and code-specific reasoning.",
+              "score_threshold": 0.22
+            },
+            {
+              "name": "hf-moonshotai/Kimi-K2-Thinking",
+              "use_case": "Logic & Science",
+              "utterances": [
+                "solve this math", "calculate", "calculus", "physics problem", "proof", "prove that",
+                "logic puzzle", "riddle", "chain of thought", "think step by step", "analyze the logic",
+                "find the fallacy", "evaluate the argument", "deductive reasoning", "financial modeling",
+                "probability", "statistics", "solve for x", "complex word problem"
+              ],
+              "description": "INTENT: User wants to SOLVE a hard problem. Needs Chain-of-Thought (CoT) and strict logic.",
+              "score_threshold": 0.20
+            },
+            {
+              "name": "requesty-claude-opus-4-5-eu",
+              "use_case": "Creative Writing",
+              "utterances": [
+                "write a story", "blog post", "email draft", "rewrite specifically", "change the tone",
+                "marketing copy", "ad script", "screenplay", "poem", "essay", "roleplay", "pretend to be",
+                "travel itinerary", "wedding speech", "cover letter", "creative content", "brainstorm ideas",
+                "ideation", "concept development", "write a letter"
+              ],
+              "description": "INTENT: User wants to CREATE content. Needs high EQ, human tone, and stylistic flexibility.",
+              "score_threshold": 0.25
+            },
+            {
+              "name": "hf-Qwen/Qwen3-30B-A3B-Instruct-2507",
+              "use_case": "General Chat",
+              "utterances": [
+                "hello", "hi", "how are you", "what is", "define", "translate", "summarize", "tldr",
+                "quick question", "briefly explain", "who is", "when did", "simple explanation", "general chat",
+                "recommend a movie", "tell me a joke", "grammar check", "spell check", "simple conversation",
+                "assist me", "help me with", "conversation", "chat"
+              ],
+              "description": "INTENT: User wants to CHAT or get QUICK INFO. Needs low latency and low cost.",
+              "score_threshold": 0.30
+            }
+          ]
+        }
+      auto_router_default_model: hf-Qwen/Qwen3-30B-A3B-Instruct-2507
+      auto_router_embedding_model: hf-BAAI/bge-multilingual-gemma2
+
+  # Model Catalog
+  # HuggingFace models - using specific providers (nebius, nscale, scaleway, ovhcloud)
+  # All models explicitly specify provider in model path to avoid auto-routing
+  # Pricing varies by model size and provider backend
+  # All models - X-HF-Bill-To header commented out (billing to user account for now)
+
+# === ROUTE 1: AGENT / MCP ===
+  # Model: Claude 4.5 Sonnet (Sep 2025 Release) - EU Deployment - Frankfurt
+  # Why: Best tool use score (93%) and strict JSON adherence.
+  - model_name: requesty-claude-sonnet-4-5-eu
+    litellm_params:
+      model: bedrock/claude-sonnet-4-5@eu-central-1
+      custom_llm_provider: openai
+      api_key: os.environ/REQUESTY_API_KEY
+      api_base: https://router.requesty.ai/v1
+    model_info:
+      input_cost_per_token: 0.0000033
+      output_cost_per_token: 0.0000165
+
+# === ROUTE 2: DEEP ENGINEERING / CODING ===
+  # Model: Qwen3 Coder 480B A35B Instruct (2025 Release)
+  # Why: Best coding score (92%) and deep reasoning capabilities. MoE architecture with 480B total parameters.
+  - model_name: hf-Qwen/Qwen3-Coder-480B-A35B-Instruct
+    litellm_params:
+      model: nebius/Qwen/Qwen3-Coder-480B-A35B-Instruct
+      api_base: https://router.huggingface.co/v1
+      api_key: os.environ/HF_TOKEN
+      headers:
+       X-HF-Bill-To: aim2balance-ai
+       X-HF-User: sherSJ
+    model_info:
+      input_cost_per_token: 0.0000004
+      output_cost_per_token: 0.0000018
+
+# === ROUTE 3: LOGIC & SCIENCE ===
+  # Model: Kimi K2 Thinking (2025 Release)
+  - model_name: hf-moonshotai/Kimi-K2-Thinking
+    litellm_params:
+      model: nebius/moonshotai/Kimi-K2-Thinking
+      api_base: https://router.huggingface.co/v1
+      api_key: os.environ/HF_TOKEN
+      headers:
+       X-HF-Bill-To: aim2balance-ai
+       X-HF-User: sherSJ
+    model_info:
+      input_cost_per_token: 0.0000003
+      output_cost_per_token: 0.0000003
+
+# === ROUTE 4: CREATIVE WRITING ===
+  # Model: Claude Opus 4.5 (Nov 2025 Release) - EU Deployment (Belgium)
+  - model_name: requesty-claude-opus-4-5-eu
+    litellm_params:
+      model: vertex/claude-opus-4-5@europe-west1
+      custom_llm_provider: openai
+      api_key: os.environ/REQUESTY_API_KEY
+      api_base: https://router.requesty.ai/v1
+    model_info:
+      input_cost_per_token: 0.000005
+      output_cost_per_token: 0.000025
+
+# === ROUTE 5: GENERAL CHAT ===
+  # Model: Qwen 3 30B (April 2025 Release)
+  - model_name: hf-Qwen/Qwen3-30B-A3B-Instruct-2507
+    litellm_params:
+      model: nebius/Qwen/Qwen3-30B-A3B-Instruct-2507
+      api_base: https://router.huggingface.co/v1
+      api_key: os.environ/HF_TOKEN
+      headers:
+       X-HF-Bill-To: aim2balance-ai
+       X-HF-User: sherSJ
+    model_info:
+      input_cost_per_token: 0.00000007
+      output_cost_per_token: 0.00000026
+
+
+# === EMBEDDING MODEL ===
+  # Using Nebius API directly (OpenAI-compatible endpoint)
+  - model_name: hf-BAAI/bge-multilingual-gemma2
+    litellm_params:
+      model: openai/BAAI/bge-multilingual-gemma2
+      api_key: os.environ/NEBIUS_API_KEY
+      api_base: https://api.tokenfactory.nebius.com/v1
+    model_info:
+      mode: embedding
+      base_model: BAAI/bge-multilingual-gemma2
+      input_cost_per_token: 0.00000001
+      output_cost_per_token: 0.0
+
+# === EMBEDDING MODEL 2 ===
+  # Using Nebius API directly (OpenAI-compatible endpoint) - eu-north-1 - Oslo
+  - model_name: hf-Qwen/Qwen3-Embedding-8B
+    litellm_params:
+      model: openai/Qwen/Qwen3-Embedding-8B
+      api_key: os.environ/NEBIUS_API_KEY
+      api_base: https://api.tokenfactory.nebius.com/v1
+    model_info:
+      mode: embedding
+      base_model: BAAI/bge-multilingual-gemma2
+      input_cost_per_token: 0.00000001
+      output_cost_per_token: 0.0
+
+# === Fallback Model ===
+  - model_name: hf-moonshotai/Kimi-K2-Instruct
+    litellm_params:
+      model: nebius/moonshotai/Kimi-K2-Instruct
+      api_base: https://router.huggingface.co/v1
+      api_key: os.environ/HF_TOKEN
+      headers:
+       X-HF-Bill-To: aim2balance-ai
+       X-HF-User: sherSJ
+    model_info:
+      input_cost_per_token: 0.0000005
+      output_cost_per_token: 0.0000024
+
+# === Memory Model ===
+  - model_name: hf-memory-Qwen/Qwen3-30B-A3B-Thinking-2507
+    litellm_params:
+      model: nebius/Qwen/Qwen3-30B-A3B-Thinking-2507
+      api_base: https://router.huggingface.co/v1
+      api_key: os.environ/HF_TOKEN
+      headers:
+       X-HF-Bill-To: aim2balance-ai
+       X-HF-User: sherSJ
+    model_info:
+      input_cost_per_token: 0.0000001
+      output_cost_per_token: 0.0000003
+
+# === HuggingFace Models ===
+  - model_name: hf-deepseek-ai/DeepSeek-V3-0324
+    litellm_params:
+      model: nebius/deepseek-ai/DeepSeek-V3-0324
+      api_base: https://router.huggingface.co/v1
+      api_key: os.environ/HF_TOKEN
+      headers:
+       X-HF-Bill-To: aim2balance-ai
+       X-HF-User: sherSJ
+    model_info:
+      input_cost_per_token: 0.0000005
+      output_cost_per_token: 0.0000015
+
+  - model_name: hf-meta-llama/Llama-3.3-70B-Instruct
+    litellm_params:
+      model: nebius/meta-llama/Llama-3.3-70B-Instruct
+      api_base: https://router.huggingface.co/v1
+      api_key: os.environ/HF_TOKEN
+      headers:
+       X-HF-Bill-To: aim2balance-ai
+       X-HF-User: sherSJ
+    model_info:
+      input_cost_per_token: 0.00000013
+      output_cost_per_token: 0.0000004
+
+# === Requesty Models ===
+  - model_name: requesty-claude-sonnet-4-5-eu
+    litellm_params:
+      model: bedrock/claude-sonnet-4-5@eu-central-1
+      custom_llm_provider: openai
+      api_key: os.environ/REQUESTY_API_KEY
+      api_base: https://router.requesty.ai/v1
+    model_info:
+      input_cost_per_token: 0.0000033
+      output_cost_per_token: 0.0000165
+
+  - model_name: requesty-claude-haiku-4-5
+    litellm_params:
+      model: bedrock/claude-haiku-4-5@eu-west-3
+      custom_llm_provider: openai
+      api_key: os.environ/REQUESTY_API_KEY
+      api_base: https://router.requesty.ai/v1
+    model_info:
+      input_cost_per_token: 0.000001
+      output_cost_per_token: 0.000005
+
+  # - model_name: requesty-gpt-5
+  #   litellm_params:
+  #     model: azure/gpt-5@swedencentral
+  #     custom_llm_provider: openai
+  #     api_key: os.environ/REQUESTY_API_KEY
+  #     api_base: https://router.requesty.ai/v1
+  #   model_info:
+  #     input_cost_per_token: 0.00000125
+  #     output_cost_per_token: 0.00001
+
+  - model_name: requesty-gpt-5.1
+    litellm_params:
+      model: azure/gpt-5.1@swedencentral
+      custom_llm_provider: openai
+      api_key: os.environ/REQUESTY_API_KEY
+      api_base: https://router.requesty.ai/v1
+    model_info:
+      input_cost_per_token: 0.00000125
+      output_cost_per_token: 0.00001
+
+  - model_name: requesty-gpt-5-nano
+    litellm_params:
+      model: azure/gpt-5-nano@swedencentral
+      custom_llm_provider: openai
+      api_key: os.environ/REQUESTY_API_KEY
+      api_base: https://router.requesty.ai/v1
+    model_info:
+      input_cost_per_token: 0.00000005
+      output_cost_per_token: 0.0000004
+
+  - model_name: requesty-gemini-2.5-flash
+    litellm_params:
+      model: vertex/gemini-2.5-flash@europe-west1
+      custom_llm_provider: openai
+      api_key: os.environ/REQUESTY_API_KEY
+      api_base: https://router.requesty.ai/v1
+    model_info:
+      input_cost_per_token: 0.0000003
+      output_cost_per_token: 0.0000025
+
+  - model_name: requesty-gemini-2.5-pro
+    litellm_params:
+      model: vertex/gemini-2.5-pro@europe-west1
+      custom_llm_provider: openai
+      api_key: os.environ/REQUESTY_API_KEY
+      api_base: https://router.requesty.ai/v1
+    model_info:
+      input_cost_per_token: 0.000002
+      output_cost_per_token: 0.000012
+  
+  - model_name: requesty-mistral-large
+    litellm_params:
+      model: mistral/mistral-large-latest
+      custom_llm_provider: openai
+      api_key: os.environ/REQUESTY_API_KEY
+      api_base: https://router.requesty.ai/v1
+    model_info:
+      input_cost_per_token: 0.0000002
+      output_cost_per_token: 0.000006
+
+  - model_name: requesty-mistral-medium
+    litellm_params:
+      model: mistral/mistral-medium-latest
+      custom_llm_provider: openai
+      api_key: os.environ/REQUESTY_API_KEY
+      api_base: https://router.requesty.ai/v1
+    model_info:
+      input_cost_per_token: 0.0000004
+      output_cost_per_token: 0.000002
+
+  - model_name: requesty-mistral-small
+    litellm_params:
+      model: mistral/mistral-small-latest
+      custom_llm_provider: openai
+      api_key: os.environ/REQUESTY_API_KEY
+      api_base: https://router.requesty.ai/v1
+    model_info:
+      input_cost_per_token: 0.0000001
+      output_cost_per_token: 0.0000003
+
+router_settings: 
+  fallbacks: 
+    - "*": ["hf-moonshotai/Kimi-K2-Instruct"]
+  
+  # Timeout & Reliability (ESSENTIAL)
+  timeout: 600          # Max time for router to complete request
+  num_retries: 2        # Retry at router level
+  allowed_fails: 3      # Cooldown model after 3 failures
+  cooldown_time: 60     # Cooldown for 60 seconds
+  
+  # Routing (RECOMMENDED)
+  routing_strategy: simple-shuffle  # Best performance (default, but explicit is good)
+  enable_pre_call_checks: true      # Validate context window before calling
+  
+  # Retry Policy (RECOMMENDED)
+  retry_policy:
+    AuthenticationErrorRetries: 0    # Don't retry auth errors
+    TimeoutErrorRetries: 3           # Retry timeouts
+    RateLimitErrorRetries: 3         # Retry rate limits
+    InternalServerErrorRetries: 2    # Retry server errors
+  
+  # Redis for multi-instance (RECOMMENDED if scaling)
+  # Disabled until Redis is configured
+  # redis_host: os.environ/REDIS_HOST
+  # redis_port: os.environ/REDIS_PORT
+  # redis_password: os.environ/REDIS_PASSWORD  
+
+litellm_settings:
+  drop_params: true
+  add_function_to_prompt: true
+  callbacks: ["prometheus"]
+  
+  # Timeout & Reliability (ESSENTIAL - fixes your stuck requests issue)
+  request_timeout: 600  # 10 minutes max per request
+  stream_timeout: 300   # 5 minutes max for streaming
+  num_retries: 3        # Retry failed requests 3 times
+  telemetry: False      # Reduces overhead (from example config)
+  
+  # Logging (ESSENTIAL - prevents base64 images from clogging Docker logs)
+  set_verbose: False    # Disable verbose debug logging (prevents base64 images in logs)
+  json_logs: true       # Use JSON format for logs (more compact, easier to parse)
+  
+  # Caching (RECOMMENDED - reduces costs & latency)
+  # Disabled until Redis is configured
+  # cache: true
+  # cache_params:
+  #   type: redis
+  #   host: os.environ/REDIS_HOST
+  #   port: os.environ/REDIS_PORT
+  #   password: os.environ/REDIS_PASSWORD
+
+  
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  store_model_in_db: false
+  store_prompts_in_spend_logs: true
+  
+  # Database connection management (from example config)
+  proxy_batch_write_at: 60              # Batch spend log writes every 60s (reduces DB load)
+  database_connection_pool_limit: 10    # Limit DB connections (prevents exhaustion)

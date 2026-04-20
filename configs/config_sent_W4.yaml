@@ -1,0 +1,319 @@
+model_list:
+- model_name: A2B-SmartRouter
+  litellm_params:
+    model: auto_router/A2B-SmartRouter
+    auto_router_config: |-
+      {
+        "routes": [
+          {
+            "name": "requesty-claude-sonnet-4-5-eu",
+            "use_case": "Agent & Tools",
+            "utterances": [
+              "search the web consistently carefully",
+              "look up current pricing briefly briefly",
+              "find latest news clearly clearly",
+              "browse official docs carefully clearly",
+              "compare flight options briefly consistently",
+              "check local weather clearly consistently",
+              "call an API endpoint clearly carefully",
+              "run a tool carefully briefly"
+            ],
+            "description": "INTENT: User wants to DO something (search, draw, execute, analyze images). Needs high-reliability tool calling and vision capabilities.",
+            "score_threshold": 0.25
+          },
+          {
+            "name": "hf-Qwen/Qwen3-Coder-480B-A35B-Instruct",
+            "use_case": "Deep Engineering",
+            "utterances": [
+              "debug this error briefly carefully",
+              "fix this bug clearly carefully",
+              "refactor this module clearly consistently",
+              "optimize runtime performance clearly consistently",
+              "reduce memory usage consistently consistently",
+              "resolve a race condition clearly consistently",
+              "profile a slow endpoint briefly briefly",
+              "improve system architecture clearly carefully"
+            ],
+            "description": "INTENT: User wants to BUILD or FIX complex software. Needs deep context and code-specific reasoning.",
+            "score_threshold": 0.22
+          },
+          {
+            "name": "hf-moonshotai/Kimi-K2-Thinking",
+            "use_case": "Logic & Science",
+            "utterances": [
+              "calculate the result consistently briefly",
+              "solve for x clearly carefully",
+              "derive the formula briefly clearly",
+              "differentiate this function consistently carefully",
+              "integrate this expression briefly consistently",
+              "prove the statement clearly carefully",
+              "check each step briefly carefully",
+              "analyze the logic consistently clearly"
+            ],
+            "description": "INTENT: User wants to SOLVE a hard problem. Needs Chain-of-Thought (CoT) and strict logic.",
+            "score_threshold": 0.2
+          },
+          {
+            "name": "requesty-claude-opus-4-5-eu",
+            "use_case": "Creative Writing",
+            "utterances": [
+              "write a short story briefly briefly",
+              "draft an email consistently clearly",
+              "rewrite this paragraph briefly carefully",
+              "change the tone consistently carefully",
+              "brainstorm new ideas briefly consistently",
+              "outline a blog post consistently carefully",
+              "compose a poem clearly briefly",
+              "script an ad briefly briefly"
+            ],
+            "description": "INTENT: User wants to CREATE content. Needs high EQ, human tone, and stylistic flexibility.",
+            "score_threshold": 0.25
+          },
+          {
+            "name": "hf-Qwen/Qwen3-30B-A3B-Instruct-2507",
+            "use_case": "General Chat",
+            "utterances": [
+              "say hello clearly briefly",
+              "answer a quick question clearly carefully",
+              "define a term consistently carefully",
+              "summarize this text clearly consistently",
+              "translate a sentence clearly briefly",
+              "explain a concept consistently carefully",
+              "recommend a movie carefully clearly",
+              "tell a joke briefly briefly"
+            ],
+            "description": "INTENT: User wants to CHAT or get QUICK INFO. Needs low latency and low cost.",
+            "score_threshold": 0.3
+          }
+        ]
+      }
+    auto_router_default_model: hf-Qwen/Qwen3-30B-A3B-Instruct-2507
+    auto_router_embedding_model: hf-BAAI/bge-multilingual-gemma2
+- model_name: requesty-claude-sonnet-4-5-eu
+  litellm_params:
+    model: bedrock/claude-sonnet-4-5@eu-central-1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 3.3e-06
+    output_cost_per_token: 1.65e-05
+- model_name: hf-Qwen/Qwen3-Coder-480B-A35B-Instruct
+  litellm_params:
+    model: nebius/Qwen/Qwen3-Coder-480B-A35B-Instruct
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 4.0e-07
+    output_cost_per_token: 1.8e-06
+- model_name: hf-moonshotai/Kimi-K2-Thinking
+  litellm_params:
+    model: nebius/moonshotai/Kimi-K2-Thinking
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 3.0e-07
+    output_cost_per_token: 3.0e-07
+- model_name: requesty-claude-opus-4-5-eu
+  litellm_params:
+    model: vertex/claude-opus-4-5@europe-west1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 5.0e-06
+    output_cost_per_token: 2.5e-05
+- model_name: hf-Qwen/Qwen3-30B-A3B-Instruct-2507
+  litellm_params:
+    model: nebius/Qwen/Qwen3-30B-A3B-Instruct-2507
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 7.0e-08
+    output_cost_per_token: 2.6e-07
+- model_name: hf-BAAI/bge-multilingual-gemma2
+  litellm_params:
+    model: openai/BAAI/bge-multilingual-gemma2
+    api_key: os.environ/NEBIUS_API_KEY
+    api_base: https://api.tokenfactory.nebius.com/v1
+  model_info:
+    mode: embedding
+    base_model: BAAI/bge-multilingual-gemma2
+    input_cost_per_token: 1.0e-08
+    output_cost_per_token: 0.0
+- model_name: hf-Qwen/Qwen3-Embedding-8B
+  litellm_params:
+    model: openai/Qwen/Qwen3-Embedding-8B
+    api_key: os.environ/NEBIUS_API_KEY
+    api_base: https://api.tokenfactory.nebius.com/v1
+  model_info:
+    mode: embedding
+    base_model: BAAI/bge-multilingual-gemma2
+    input_cost_per_token: 1.0e-08
+    output_cost_per_token: 0.0
+- model_name: hf-moonshotai/Kimi-K2-Instruct
+  litellm_params:
+    model: nebius/moonshotai/Kimi-K2-Instruct
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 5.0e-07
+    output_cost_per_token: 2.4e-06
+- model_name: hf-memory-Qwen/Qwen3-30B-A3B-Thinking-2507
+  litellm_params:
+    model: nebius/Qwen/Qwen3-30B-A3B-Thinking-2507
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 1.0e-07
+    output_cost_per_token: 3.0e-07
+- model_name: hf-deepseek-ai/DeepSeek-V3-0324
+  litellm_params:
+    model: nebius/deepseek-ai/DeepSeek-V3-0324
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 5.0e-07
+    output_cost_per_token: 1.5e-06
+- model_name: hf-meta-llama/Llama-3.3-70B-Instruct
+  litellm_params:
+    model: nebius/meta-llama/Llama-3.3-70B-Instruct
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 1.3e-07
+    output_cost_per_token: 4.0e-07
+- model_name: requesty-claude-sonnet-4-5-eu
+  litellm_params:
+    model: bedrock/claude-sonnet-4-5@eu-central-1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 3.3e-06
+    output_cost_per_token: 1.65e-05
+- model_name: requesty-claude-haiku-4-5
+  litellm_params:
+    model: bedrock/claude-haiku-4-5@eu-west-3
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 1.0e-06
+    output_cost_per_token: 5.0e-06
+- model_name: requesty-gpt-5.1
+  litellm_params:
+    model: azure/gpt-5.1@swedencentral
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 1.25e-06
+    output_cost_per_token: 1.0e-05
+- model_name: requesty-gpt-5-nano
+  litellm_params:
+    model: azure/gpt-5-nano@swedencentral
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 5.0e-08
+    output_cost_per_token: 4.0e-07
+- model_name: requesty-gemini-2.5-flash
+  litellm_params:
+    model: vertex/gemini-2.5-flash@europe-west1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 3.0e-07
+    output_cost_per_token: 2.5e-06
+- model_name: requesty-gemini-2.5-pro
+  litellm_params:
+    model: vertex/gemini-2.5-pro@europe-west1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 2.0e-06
+    output_cost_per_token: 1.2e-05
+- model_name: requesty-mistral-large
+  litellm_params:
+    model: mistral/mistral-large-latest
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 2.0e-07
+    output_cost_per_token: 6.0e-06
+- model_name: requesty-mistral-medium
+  litellm_params:
+    model: mistral/mistral-medium-latest
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 4.0e-07
+    output_cost_per_token: 2.0e-06
+- model_name: requesty-mistral-small
+  litellm_params:
+    model: mistral/mistral-small-latest
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 1.0e-07
+    output_cost_per_token: 3.0e-07
+router_settings:
+  fallbacks:
+  - '*':
+    - hf-moonshotai/Kimi-K2-Instruct
+  timeout: 600
+  num_retries: 2
+  allowed_fails: 3
+  cooldown_time: 60
+  routing_strategy: simple-shuffle
+  enable_pre_call_checks: true
+  retry_policy:
+    AuthenticationErrorRetries: 0
+    TimeoutErrorRetries: 3
+    RateLimitErrorRetries: 3
+    InternalServerErrorRetries: 2
+litellm_settings:
+  drop_params: true
+  add_function_to_prompt: true
+  callbacks:
+  - prometheus
+  request_timeout: 600
+  stream_timeout: 300
+  num_retries: 3
+  telemetry: false
+  set_verbose: false
+  json_logs: true
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  store_model_in_db: false
+  store_prompts_in_spend_logs: true
+  proxy_batch_write_at: 60
+  database_connection_pool_limit: 10

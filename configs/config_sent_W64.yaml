@@ -1,0 +1,319 @@
+model_list:
+- model_name: A2B-SmartRouter
+  litellm_params:
+    model: auto_router/A2B-SmartRouter
+    auto_router_config: |-
+      {
+        "routes": [
+          {
+            "name": "requesty-claude-sonnet-4-5-eu",
+            "use_case": "Agent & Tools",
+            "utterances": [
+              "search the web and optimize it for in a reliable way and include important details so the result is useful and easy to verify while note limits and assumptions step by step and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure consistently clearly briefly briefly consistently consistently carefully carefully carefully",
+              "look up current pricing then debug it for in a actionable way and include important details so the result is useful and easy to verify then note limits and assumptions for context and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure consistently clearly briefly briefly clearly briefly consistently briefly consistently carefully",
+              "find latest news then optimize it with in a reliable way and include important details so the result is useful and easy to verify and note limits and assumptions with key details and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure briefly carefully clearly carefully briefly carefully carefully briefly clearly",
+              "browse official docs while optimize it for in a current way while include important details so the result is useful and easy to verify while note limits and assumptions with sources and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure consistently carefully carefully clearly consistently carefully carefully briefly briefly clearly",
+              "compare flight options then analyze it for in a current way while include important details so the result is useful and easy to verify then note limits and assumptions for context and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure carefully clearly briefly clearly consistently consistently consistently clearly clearly consistently",
+              "check local weather while derive it for in a structured way and include important details so the result is useful and easy to verify and note limits and assumptions with sources and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure briefly clearly consistently clearly clearly clearly briefly briefly clearly carefully",
+              "call an API endpoint and debug it for in a actionable way and include important details so the result is useful and easy to verify and note limits and assumptions with key details and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure carefully briefly consistently carefully briefly clearly clearly carefully consistently",
+              "run a tool then refactor it with in a current way while include important details so the result is useful and easy to verify and note limits and assumptions with sources and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure clearly consistently carefully clearly clearly briefly consistently consistently clearly carefully"
+            ],
+            "description": "INTENT: User wants to DO something (search, draw, execute, analyze images). Needs high-reliability tool calling and vision capabilities.",
+            "score_threshold": 0.25
+          },
+          {
+            "name": "hf-Qwen/Qwen3-Coder-480B-A35B-Instruct",
+            "use_case": "Deep Engineering",
+            "utterances": [
+              "debug this error then explain it step in a reliable way and include important details so the result is useful and easy to verify then note limits and assumptions step by step and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure briefly consistently consistently carefully briefly briefly carefully consistently briefly",
+              "fix this bug while analyze it step in a accurate way while include important details so the result is useful and easy to verify while note limits and assumptions with sources and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure briefly briefly carefully carefully briefly briefly carefully briefly carefully clearly",
+              "refactor this module and retrieve it with in a current way and include important details so the result is useful and easy to verify and note limits and assumptions step by step and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure carefully consistently carefully briefly clearly clearly carefully briefly consistently",
+              "optimize runtime performance then search it with in a current way then include important details so the result is useful and easy to verify while note limits and assumptions with sources and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure carefully consistently clearly briefly carefully consistently clearly briefly consistently consistently",
+              "reduce memory usage and explain it with in a actionable way and include important details so the result is useful and easy to verify while note limits and assumptions with key details and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure consistently consistently carefully carefully clearly consistently briefly consistently briefly",
+              "resolve a race condition then optimize it for in a current way and include important details so the result is useful and easy to verify while note limits and assumptions for context and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure briefly carefully clearly consistently consistently clearly clearly carefully briefly briefly",
+              "profile a slow endpoint while analyze it step in a concise way while include important details so the result is useful and easy to verify then note limits and assumptions with sources and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure consistently clearly carefully carefully consistently consistently briefly briefly consistently clearly",
+              "improve system architecture while explain it step in a actionable way and include important details so the result is useful and easy to verify then note limits and assumptions step by step and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure consistently consistently clearly clearly clearly consistently consistently carefully carefully"
+            ],
+            "description": "INTENT: User wants to BUILD or FIX complex software. Needs deep context and code-specific reasoning.",
+            "score_threshold": 0.22
+          },
+          {
+            "name": "hf-moonshotai/Kimi-K2-Thinking",
+            "use_case": "Logic & Science",
+            "utterances": [
+              "calculate the result then retrieve it with in a current way and include important details so the result is useful and easy to verify and note limits and assumptions step by step and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure clearly carefully carefully briefly clearly clearly carefully clearly consistently",
+              "solve for x while revise it with in a current way and include important details so the result is useful and easy to verify while note limits and assumptions with sources and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure carefully consistently carefully carefully briefly clearly carefully consistently briefly consistently",
+              "derive the formula and revise it step in a current way while include important details so the result is useful and easy to verify then note limits and assumptions for context and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure consistently carefully clearly briefly carefully briefly briefly consistently consistently clearly",
+              "differentiate this function then summarize it with in a accurate way while include important details so the result is useful and easy to verify then note limits and assumptions for context and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure carefully carefully briefly carefully clearly clearly briefly clearly carefully consistently",
+              "integrate this expression while search it for in a current way then include important details so the result is useful and easy to verify while note limits and assumptions with key details and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure briefly briefly consistently carefully carefully briefly briefly carefully clearly",
+              "prove the statement while derive it step in a actionable way while include important details so the result is useful and easy to verify while note limits and assumptions with sources and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure consistently clearly clearly consistently clearly consistently consistently briefly consistently carefully",
+              "check each step while explain it with in a current way then include important details so the result is useful and easy to verify while note limits and assumptions for context and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure carefully carefully carefully carefully consistently consistently carefully clearly consistently consistently",
+              "analyze the logic then debug it with in a reliable way then include important details so the result is useful and easy to verify and note limits and assumptions for context and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure consistently briefly clearly carefully carefully briefly carefully briefly consistently clearly"
+            ],
+            "description": "INTENT: User wants to SOLVE a hard problem. Needs Chain-of-Thought (CoT) and strict logic.",
+            "score_threshold": 0.2
+          },
+          {
+            "name": "requesty-claude-opus-4-5-eu",
+            "use_case": "Creative Writing",
+            "utterances": [
+              "write a short story then explain it with in a accurate way then include important details so the result is useful and easy to verify and note limits and assumptions with sources and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure clearly carefully carefully carefully briefly carefully consistently carefully clearly carefully",
+              "draft an email while refactor it for in a reliable way then include important details so the result is useful and easy to verify and note limits and assumptions with sources and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure carefully briefly briefly briefly clearly consistently consistently consistently consistently carefully",
+              "rewrite this paragraph and explain it with in a structured way then include important details so the result is useful and easy to verify while note limits and assumptions step by step and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure carefully carefully clearly briefly clearly briefly carefully carefully consistently",
+              "change the tone then optimize it with in a current way then include important details so the result is useful and easy to verify and note limits and assumptions step by step and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure carefully clearly briefly carefully briefly clearly briefly clearly consistently",
+              "brainstorm new ideas then analyze it step in a reliable way while include important details so the result is useful and easy to verify and note limits and assumptions with sources and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure briefly clearly briefly clearly clearly clearly carefully briefly clearly briefly",
+              "outline a blog post then revise it with in a actionable way then include important details so the result is useful and easy to verify and note limits and assumptions with sources and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure carefully carefully clearly consistently consistently carefully briefly clearly consistently clearly",
+              "compose a poem and explain it step in a current way while include important details so the result is useful and easy to verify then note limits and assumptions step by step and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure consistently clearly clearly carefully carefully clearly consistently carefully briefly",
+              "script an ad and search it with in a structured way and include important details so the result is useful and easy to verify while note limits and assumptions with key details and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure carefully carefully consistently carefully briefly carefully briefly carefully consistently"
+            ],
+            "description": "INTENT: User wants to CREATE content. Needs high EQ, human tone, and stylistic flexibility.",
+            "score_threshold": 0.25
+          },
+          {
+            "name": "hf-Qwen/Qwen3-30B-A3B-Instruct-2507",
+            "use_case": "General Chat",
+            "utterances": [
+              "say hello while explain it with in a current way then include important details so the result is useful and easy to verify while note limits and assumptions step by step and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure clearly clearly carefully briefly briefly briefly consistently briefly consistently",
+              "answer a quick question while search it for in a actionable way then include important details so the result is useful and easy to verify while note limits and assumptions step by step and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure consistently consistently clearly briefly carefully consistently carefully clearly carefully",
+              "define a term then explain it with in a concise way then include important details so the result is useful and easy to verify then note limits and assumptions for context and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure carefully consistently briefly carefully briefly clearly carefully consistently consistently clearly",
+              "summarize this text then refactor it with in a accurate way and include important details so the result is useful and easy to verify while note limits and assumptions for context and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure consistently briefly clearly briefly clearly consistently briefly consistently carefully carefully",
+              "translate a sentence and refactor it with in a structured way then include important details so the result is useful and easy to verify while note limits and assumptions for context and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure carefully consistently carefully briefly briefly consistently clearly clearly briefly clearly",
+              "explain a concept and derive it step in a actionable way then include important details so the result is useful and easy to verify while note limits and assumptions with key details and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure consistently briefly carefully consistently clearly carefully consistently carefully carefully",
+              "recommend a movie then debug it for in a reliable way while include important details so the result is useful and easy to verify and note limits and assumptions for context and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure consistently carefully clearly clearly clearly consistently consistently carefully briefly consistently",
+              "tell a joke and refactor it for in a structured way and include important details so the result is useful and easy to verify then note limits and assumptions with sources and keep the reasoning explicit so each step can be audited later without guesswork or missing context using consistent terms and a stable structure briefly clearly consistently briefly carefully briefly carefully clearly consistently consistently"
+            ],
+            "description": "INTENT: User wants to CHAT or get QUICK INFO. Needs low latency and low cost.",
+            "score_threshold": 0.3
+          }
+        ]
+      }
+    auto_router_default_model: hf-Qwen/Qwen3-30B-A3B-Instruct-2507
+    auto_router_embedding_model: hf-BAAI/bge-multilingual-gemma2
+- model_name: requesty-claude-sonnet-4-5-eu
+  litellm_params:
+    model: bedrock/claude-sonnet-4-5@eu-central-1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 3.3e-06
+    output_cost_per_token: 1.65e-05
+- model_name: hf-Qwen/Qwen3-Coder-480B-A35B-Instruct
+  litellm_params:
+    model: nebius/Qwen/Qwen3-Coder-480B-A35B-Instruct
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 4.0e-07
+    output_cost_per_token: 1.8e-06
+- model_name: hf-moonshotai/Kimi-K2-Thinking
+  litellm_params:
+    model: nebius/moonshotai/Kimi-K2-Thinking
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 3.0e-07
+    output_cost_per_token: 3.0e-07
+- model_name: requesty-claude-opus-4-5-eu
+  litellm_params:
+    model: vertex/claude-opus-4-5@europe-west1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 5.0e-06
+    output_cost_per_token: 2.5e-05
+- model_name: hf-Qwen/Qwen3-30B-A3B-Instruct-2507
+  litellm_params:
+    model: nebius/Qwen/Qwen3-30B-A3B-Instruct-2507
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 7.0e-08
+    output_cost_per_token: 2.6e-07
+- model_name: hf-BAAI/bge-multilingual-gemma2
+  litellm_params:
+    model: openai/BAAI/bge-multilingual-gemma2
+    api_key: os.environ/NEBIUS_API_KEY
+    api_base: https://api.tokenfactory.nebius.com/v1
+  model_info:
+    mode: embedding
+    base_model: BAAI/bge-multilingual-gemma2
+    input_cost_per_token: 1.0e-08
+    output_cost_per_token: 0.0
+- model_name: hf-Qwen/Qwen3-Embedding-8B
+  litellm_params:
+    model: openai/Qwen/Qwen3-Embedding-8B
+    api_key: os.environ/NEBIUS_API_KEY
+    api_base: https://api.tokenfactory.nebius.com/v1
+  model_info:
+    mode: embedding
+    base_model: BAAI/bge-multilingual-gemma2
+    input_cost_per_token: 1.0e-08
+    output_cost_per_token: 0.0
+- model_name: hf-moonshotai/Kimi-K2-Instruct
+  litellm_params:
+    model: nebius/moonshotai/Kimi-K2-Instruct
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 5.0e-07
+    output_cost_per_token: 2.4e-06
+- model_name: hf-memory-Qwen/Qwen3-30B-A3B-Thinking-2507
+  litellm_params:
+    model: nebius/Qwen/Qwen3-30B-A3B-Thinking-2507
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 1.0e-07
+    output_cost_per_token: 3.0e-07
+- model_name: hf-deepseek-ai/DeepSeek-V3-0324
+  litellm_params:
+    model: nebius/deepseek-ai/DeepSeek-V3-0324
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 5.0e-07
+    output_cost_per_token: 1.5e-06
+- model_name: hf-meta-llama/Llama-3.3-70B-Instruct
+  litellm_params:
+    model: nebius/meta-llama/Llama-3.3-70B-Instruct
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 1.3e-07
+    output_cost_per_token: 4.0e-07
+- model_name: requesty-claude-sonnet-4-5-eu
+  litellm_params:
+    model: bedrock/claude-sonnet-4-5@eu-central-1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 3.3e-06
+    output_cost_per_token: 1.65e-05
+- model_name: requesty-claude-haiku-4-5
+  litellm_params:
+    model: bedrock/claude-haiku-4-5@eu-west-3
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 1.0e-06
+    output_cost_per_token: 5.0e-06
+- model_name: requesty-gpt-5.1
+  litellm_params:
+    model: azure/gpt-5.1@swedencentral
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 1.25e-06
+    output_cost_per_token: 1.0e-05
+- model_name: requesty-gpt-5-nano
+  litellm_params:
+    model: azure/gpt-5-nano@swedencentral
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 5.0e-08
+    output_cost_per_token: 4.0e-07
+- model_name: requesty-gemini-2.5-flash
+  litellm_params:
+    model: vertex/gemini-2.5-flash@europe-west1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 3.0e-07
+    output_cost_per_token: 2.5e-06
+- model_name: requesty-gemini-2.5-pro
+  litellm_params:
+    model: vertex/gemini-2.5-pro@europe-west1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 2.0e-06
+    output_cost_per_token: 1.2e-05
+- model_name: requesty-mistral-large
+  litellm_params:
+    model: mistral/mistral-large-latest
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 2.0e-07
+    output_cost_per_token: 6.0e-06
+- model_name: requesty-mistral-medium
+  litellm_params:
+    model: mistral/mistral-medium-latest
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 4.0e-07
+    output_cost_per_token: 2.0e-06
+- model_name: requesty-mistral-small
+  litellm_params:
+    model: mistral/mistral-small-latest
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 1.0e-07
+    output_cost_per_token: 3.0e-07
+router_settings:
+  fallbacks:
+  - '*':
+    - hf-moonshotai/Kimi-K2-Instruct
+  timeout: 600
+  num_retries: 2
+  allowed_fails: 3
+  cooldown_time: 60
+  routing_strategy: simple-shuffle
+  enable_pre_call_checks: true
+  retry_policy:
+    AuthenticationErrorRetries: 0
+    TimeoutErrorRetries: 3
+    RateLimitErrorRetries: 3
+    InternalServerErrorRetries: 2
+litellm_settings:
+  drop_params: true
+  add_function_to_prompt: true
+  callbacks:
+  - prometheus
+  request_timeout: 600
+  stream_timeout: 300
+  num_retries: 3
+  telemetry: false
+  set_verbose: false
+  json_logs: true
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  store_model_in_db: false
+  store_prompts_in_spend_logs: true
+  proxy_batch_write_at: 60
+  database_connection_pool_limit: 10

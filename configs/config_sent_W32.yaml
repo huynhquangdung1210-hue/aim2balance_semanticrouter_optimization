@@ -1,0 +1,319 @@
+model_list:
+- model_name: A2B-SmartRouter
+  litellm_params:
+    model: auto_router/A2B-SmartRouter
+    auto_router_config: |-
+      {
+        "routes": [
+          {
+            "name": "requesty-claude-sonnet-4-5-eu",
+            "use_case": "Agent & Tools",
+            "utterances": [
+              "search the web while revise it step in a accurate way and include important details so the result is useful and easy to verify while note limits and assumptions step by step clearly",
+              "look up current pricing while refactor it with in a current way then include important details so the result is useful and easy to verify then note limits and assumptions with key details briefly",
+              "find latest news and derive it for in a current way then include important details so the result is useful and easy to verify while note limits and assumptions with sources consistently carefully",
+              "browse official docs then refactor it with in a accurate way and include important details so the result is useful and easy to verify then note limits and assumptions step by step consistently",
+              "compare flight options and analyze it with in a actionable way then include important details so the result is useful and easy to verify then note limits and assumptions step by step clearly",
+              "check local weather then optimize it with in a accurate way then include important details so the result is useful and easy to verify then note limits and assumptions with key details carefully",
+              "call an API endpoint and search it step in a actionable way and include important details so the result is useful and easy to verify and note limits and assumptions step by step consistently",
+              "run a tool while refactor it with in a accurate way then include important details so the result is useful and easy to verify and note limits and assumptions for context briefly clearly"
+            ],
+            "description": "INTENT: User wants to DO something (search, draw, execute, analyze images). Needs high-reliability tool calling and vision capabilities.",
+            "score_threshold": 0.25
+          },
+          {
+            "name": "hf-Qwen/Qwen3-Coder-480B-A35B-Instruct",
+            "use_case": "Deep Engineering",
+            "utterances": [
+              "debug this error while search it for in a concise way then include important details so the result is useful and easy to verify while note limits and assumptions with key details carefully",
+              "fix this bug then search it with in a actionable way and include important details so the result is useful and easy to verify while note limits and assumptions step by step briefly",
+              "refactor this module then search it with in a accurate way and include important details so the result is useful and easy to verify and note limits and assumptions step by step consistently",
+              "optimize runtime performance and derive it with in a current way while include important details so the result is useful and easy to verify then note limits and assumptions step by step briefly",
+              "reduce memory usage then analyze it with in a current way and include important details so the result is useful and easy to verify and note limits and assumptions with key details consistently",
+              "resolve a race condition while revise it with in a actionable way then include important details so the result is useful and easy to verify then note limits and assumptions with key details consistently",
+              "profile a slow endpoint then retrieve it for in a actionable way and include important details so the result is useful and easy to verify then note limits and assumptions with sources carefully carefully",
+              "improve system architecture then revise it with in a current way while include important details so the result is useful and easy to verify and note limits and assumptions for context briefly clearly"
+            ],
+            "description": "INTENT: User wants to BUILD or FIX complex software. Needs deep context and code-specific reasoning.",
+            "score_threshold": 0.22
+          },
+          {
+            "name": "hf-moonshotai/Kimi-K2-Thinking",
+            "use_case": "Logic & Science",
+            "utterances": [
+              "calculate the result and retrieve it for in a structured way while include important details so the result is useful and easy to verify while note limits and assumptions with sources briefly briefly",
+              "solve for x while explain it for in a actionable way then include important details so the result is useful and easy to verify and note limits and assumptions with key details consistently",
+              "derive the formula while optimize it with in a current way and include important details so the result is useful and easy to verify then note limits and assumptions step by step consistently",
+              "differentiate this function and refactor it for in a reliable way then include important details so the result is useful and easy to verify then note limits and assumptions with key details carefully",
+              "integrate this expression while summarize it step in a structured way then include important details so the result is useful and easy to verify while note limits and assumptions with key details carefully",
+              "prove the statement and revise it with in a concise way then include important details so the result is useful and easy to verify then note limits and assumptions with sources clearly briefly",
+              "check each step and optimize it for in a current way while include important details so the result is useful and easy to verify and note limits and assumptions with key details clearly",
+              "analyze the logic while explain it step in a actionable way while include important details so the result is useful and easy to verify then note limits and assumptions with key details clearly"
+            ],
+            "description": "INTENT: User wants to SOLVE a hard problem. Needs Chain-of-Thought (CoT) and strict logic.",
+            "score_threshold": 0.2
+          },
+          {
+            "name": "requesty-claude-opus-4-5-eu",
+            "use_case": "Creative Writing",
+            "utterances": [
+              "write a short story while debug it step in a current way and include important details so the result is useful and easy to verify and note limits and assumptions step by step briefly",
+              "draft an email then revise it for in a concise way and include important details so the result is useful and easy to verify and note limits and assumptions with sources consistently consistently",
+              "rewrite this paragraph and derive it for in a structured way while include important details so the result is useful and easy to verify while note limits and assumptions with key details carefully",
+              "change the tone then revise it with in a accurate way and include important details so the result is useful and easy to verify while note limits and assumptions with key details briefly",
+              "brainstorm new ideas and refactor it for in a accurate way while include important details so the result is useful and easy to verify then note limits and assumptions for context carefully carefully",
+              "outline a blog post and refactor it for in a accurate way and include important details so the result is useful and easy to verify and note limits and assumptions with sources consistently clearly",
+              "compose a poem while summarize it with in a accurate way then include important details so the result is useful and easy to verify then note limits and assumptions with key details carefully",
+              "script an ad then explain it with in a actionable way and include important details so the result is useful and easy to verify while note limits and assumptions with key details briefly"
+            ],
+            "description": "INTENT: User wants to CREATE content. Needs high EQ, human tone, and stylistic flexibility.",
+            "score_threshold": 0.25
+          },
+          {
+            "name": "hf-Qwen/Qwen3-30B-A3B-Instruct-2507",
+            "use_case": "General Chat",
+            "utterances": [
+              "say hello while revise it with in a accurate way while include important details so the result is useful and easy to verify and note limits and assumptions with key details briefly",
+              "answer a quick question and analyze it with in a structured way and include important details so the result is useful and easy to verify while note limits and assumptions step by step clearly",
+              "define a term and analyze it with in a accurate way then include important details so the result is useful and easy to verify and note limits and assumptions for context briefly clearly",
+              "summarize this text then optimize it for in a concise way and include important details so the result is useful and easy to verify and note limits and assumptions with sources briefly briefly",
+              "translate a sentence then summarize it with in a structured way and include important details so the result is useful and easy to verify while note limits and assumptions step by step clearly",
+              "explain a concept and derive it with in a current way while include important details so the result is useful and easy to verify then note limits and assumptions with key details clearly",
+              "recommend a movie and search it step in a current way and include important details so the result is useful and easy to verify while note limits and assumptions step by step briefly",
+              "tell a joke then derive it with in a accurate way while include important details so the result is useful and easy to verify then note limits and assumptions with key details consistently"
+            ],
+            "description": "INTENT: User wants to CHAT or get QUICK INFO. Needs low latency and low cost.",
+            "score_threshold": 0.3
+          }
+        ]
+      }
+    auto_router_default_model: hf-Qwen/Qwen3-30B-A3B-Instruct-2507
+    auto_router_embedding_model: hf-BAAI/bge-multilingual-gemma2
+- model_name: requesty-claude-sonnet-4-5-eu
+  litellm_params:
+    model: bedrock/claude-sonnet-4-5@eu-central-1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 3.3e-06
+    output_cost_per_token: 1.65e-05
+- model_name: hf-Qwen/Qwen3-Coder-480B-A35B-Instruct
+  litellm_params:
+    model: nebius/Qwen/Qwen3-Coder-480B-A35B-Instruct
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 4.0e-07
+    output_cost_per_token: 1.8e-06
+- model_name: hf-moonshotai/Kimi-K2-Thinking
+  litellm_params:
+    model: nebius/moonshotai/Kimi-K2-Thinking
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 3.0e-07
+    output_cost_per_token: 3.0e-07
+- model_name: requesty-claude-opus-4-5-eu
+  litellm_params:
+    model: vertex/claude-opus-4-5@europe-west1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 5.0e-06
+    output_cost_per_token: 2.5e-05
+- model_name: hf-Qwen/Qwen3-30B-A3B-Instruct-2507
+  litellm_params:
+    model: nebius/Qwen/Qwen3-30B-A3B-Instruct-2507
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 7.0e-08
+    output_cost_per_token: 2.6e-07
+- model_name: hf-BAAI/bge-multilingual-gemma2
+  litellm_params:
+    model: openai/BAAI/bge-multilingual-gemma2
+    api_key: os.environ/NEBIUS_API_KEY
+    api_base: https://api.tokenfactory.nebius.com/v1
+  model_info:
+    mode: embedding
+    base_model: BAAI/bge-multilingual-gemma2
+    input_cost_per_token: 1.0e-08
+    output_cost_per_token: 0.0
+- model_name: hf-Qwen/Qwen3-Embedding-8B
+  litellm_params:
+    model: openai/Qwen/Qwen3-Embedding-8B
+    api_key: os.environ/NEBIUS_API_KEY
+    api_base: https://api.tokenfactory.nebius.com/v1
+  model_info:
+    mode: embedding
+    base_model: BAAI/bge-multilingual-gemma2
+    input_cost_per_token: 1.0e-08
+    output_cost_per_token: 0.0
+- model_name: hf-moonshotai/Kimi-K2-Instruct
+  litellm_params:
+    model: nebius/moonshotai/Kimi-K2-Instruct
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 5.0e-07
+    output_cost_per_token: 2.4e-06
+- model_name: hf-memory-Qwen/Qwen3-30B-A3B-Thinking-2507
+  litellm_params:
+    model: nebius/Qwen/Qwen3-30B-A3B-Thinking-2507
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 1.0e-07
+    output_cost_per_token: 3.0e-07
+- model_name: hf-deepseek-ai/DeepSeek-V3-0324
+  litellm_params:
+    model: nebius/deepseek-ai/DeepSeek-V3-0324
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 5.0e-07
+    output_cost_per_token: 1.5e-06
+- model_name: hf-meta-llama/Llama-3.3-70B-Instruct
+  litellm_params:
+    model: nebius/meta-llama/Llama-3.3-70B-Instruct
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 1.3e-07
+    output_cost_per_token: 4.0e-07
+- model_name: requesty-claude-sonnet-4-5-eu
+  litellm_params:
+    model: bedrock/claude-sonnet-4-5@eu-central-1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 3.3e-06
+    output_cost_per_token: 1.65e-05
+- model_name: requesty-claude-haiku-4-5
+  litellm_params:
+    model: bedrock/claude-haiku-4-5@eu-west-3
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 1.0e-06
+    output_cost_per_token: 5.0e-06
+- model_name: requesty-gpt-5.1
+  litellm_params:
+    model: azure/gpt-5.1@swedencentral
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 1.25e-06
+    output_cost_per_token: 1.0e-05
+- model_name: requesty-gpt-5-nano
+  litellm_params:
+    model: azure/gpt-5-nano@swedencentral
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 5.0e-08
+    output_cost_per_token: 4.0e-07
+- model_name: requesty-gemini-2.5-flash
+  litellm_params:
+    model: vertex/gemini-2.5-flash@europe-west1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 3.0e-07
+    output_cost_per_token: 2.5e-06
+- model_name: requesty-gemini-2.5-pro
+  litellm_params:
+    model: vertex/gemini-2.5-pro@europe-west1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 2.0e-06
+    output_cost_per_token: 1.2e-05
+- model_name: requesty-mistral-large
+  litellm_params:
+    model: mistral/mistral-large-latest
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 2.0e-07
+    output_cost_per_token: 6.0e-06
+- model_name: requesty-mistral-medium
+  litellm_params:
+    model: mistral/mistral-medium-latest
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 4.0e-07
+    output_cost_per_token: 2.0e-06
+- model_name: requesty-mistral-small
+  litellm_params:
+    model: mistral/mistral-small-latest
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 1.0e-07
+    output_cost_per_token: 3.0e-07
+router_settings:
+  fallbacks:
+  - '*':
+    - hf-moonshotai/Kimi-K2-Instruct
+  timeout: 600
+  num_retries: 2
+  allowed_fails: 3
+  cooldown_time: 60
+  routing_strategy: simple-shuffle
+  enable_pre_call_checks: true
+  retry_policy:
+    AuthenticationErrorRetries: 0
+    TimeoutErrorRetries: 3
+    RateLimitErrorRetries: 3
+    InternalServerErrorRetries: 2
+litellm_settings:
+  drop_params: true
+  add_function_to_prompt: true
+  callbacks:
+  - prometheus
+  request_timeout: 600
+  stream_timeout: 300
+  num_retries: 3
+  telemetry: false
+  set_verbose: false
+  json_logs: true
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  store_model_in_db: false
+  store_prompts_in_spend_logs: true
+  proxy_batch_write_at: 60
+  database_connection_pool_limit: 10

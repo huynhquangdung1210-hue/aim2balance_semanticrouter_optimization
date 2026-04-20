@@ -1,0 +1,439 @@
+model_list:
+- model_name: A2B-SmartRouter
+  litellm_params:
+    model: auto_router/A2B-SmartRouter
+    auto_router_config: |-
+      {
+        "routes": [
+          {
+            "name": "requesty-claude-sonnet-4-5-eu",
+            "use_case": "Agent & Tools",
+            "utterances": [
+              "search the web while retrieve it with briefly consistently",
+              "look up current pricing while revise it for carefully consistently",
+              "find latest news while derive it step carefully briefly",
+              "browse official docs and analyze it with carefully consistently",
+              "compare flight options then derive it step clearly clearly",
+              "check local weather while optimize it with carefully briefly",
+              "call an API endpoint then optimize it with clearly carefully",
+              "run a tool then refactor it for consistently clearly",
+              "execute a command and debug it for clearly clearly",
+              "retrieve reliable sources while debug it for carefully consistently",
+              "summarize web results while refactor it with consistently carefully",
+              "analyze an image and explain it with consistently clearly",
+              "describe what is in the picture and debug it with briefly consistently",
+              "identify objects in the photo then derive it with briefly consistently",
+              "extract text from an image then revise it step briefly consistently",
+              "verify a claim online while debug it for carefully consistently",
+              "search the web and summarize it with briefly briefly",
+              "look up current pricing and analyze it with consistently briefly",
+              "find latest news then debug it with briefly consistently",
+              "browse official docs while refactor it step briefly clearly",
+              "compare flight options then revise it for consistently consistently",
+              "check local weather then retrieve it for consistently clearly",
+              "call an API endpoint and retrieve it with consistently briefly",
+              "run a tool and refactor it with clearly clearly",
+              "execute a command while summarize it with carefully clearly",
+              "retrieve reliable sources and analyze it for briefly carefully",
+              "summarize web results then explain it step consistently clearly",
+              "analyze an image and derive it for consistently consistently",
+              "describe what is in the picture then retrieve it with clearly carefully",
+              "identify objects in the photo while debug it for briefly clearly",
+              "extract text from an image and revise it step briefly clearly",
+              "verify a claim online while debug it with carefully carefully"
+            ],
+            "description": "INTENT: User wants to DO something (search, draw, execute, analyze images). Needs high-reliability tool calling and vision capabilities.",
+            "score_threshold": 0.25
+          },
+          {
+            "name": "hf-Qwen/Qwen3-Coder-480B-A35B-Instruct",
+            "use_case": "Deep Engineering",
+            "utterances": [
+              "debug this error while search it with consistently consistently",
+              "fix this bug while refactor it with clearly briefly",
+              "refactor this module then analyze it with consistently clearly",
+              "optimize runtime performance then optimize it step carefully consistently",
+              "reduce memory usage and retrieve it with clearly carefully",
+              "resolve a race condition and refactor it for clearly briefly",
+              "profile a slow endpoint then refactor it step consistently clearly",
+              "improve system architecture and derive it with carefully consistently",
+              "rewrite a React hook and refactor it step consistently clearly",
+              "migrate the database while optimize it with consistently clearly",
+              "tune an SQL query then search it for clearly clearly",
+              "validate TypeScript types then analyze it with carefully carefully",
+              "review a Dockerfile then refactor it with carefully carefully",
+              "harden Kubernetes config then debug it with clearly clearly",
+              "add a test suite and retrieve it for consistently consistently",
+              "convert Java to Python then optimize it for briefly consistently",
+              "debug this error and search it step briefly briefly",
+              "fix this bug then refactor it for carefully clearly",
+              "refactor this module while analyze it for briefly briefly",
+              "optimize runtime performance then retrieve it with consistently carefully",
+              "reduce memory usage and optimize it with clearly carefully",
+              "resolve a race condition while retrieve it with clearly consistently",
+              "profile a slow endpoint then derive it with briefly briefly",
+              "improve system architecture then derive it with clearly carefully",
+              "rewrite a React hook then debug it step carefully carefully",
+              "migrate the database while debug it with consistently briefly",
+              "tune an SQL query and analyze it with briefly carefully",
+              "validate TypeScript types while analyze it step clearly consistently",
+              "review a Dockerfile then analyze it with clearly consistently",
+              "harden Kubernetes config and retrieve it with consistently briefly",
+              "add a test suite then refactor it with carefully briefly",
+              "convert Java to Python and search it with briefly clearly"
+            ],
+            "description": "INTENT: User wants to BUILD or FIX complex software. Needs deep context and code-specific reasoning.",
+            "score_threshold": 0.22
+          },
+          {
+            "name": "hf-moonshotai/Kimi-K2-Thinking",
+            "use_case": "Logic & Science",
+            "utterances": [
+              "calculate the result while refactor it with carefully consistently",
+              "solve for x and retrieve it step briefly carefully",
+              "derive the formula while explain it with clearly briefly",
+              "differentiate this function and debug it step clearly briefly",
+              "integrate this expression and summarize it for carefully briefly",
+              "prove the statement and optimize it with clearly carefully",
+              "check each step and derive it with clearly consistently",
+              "analyze the logic while retrieve it with carefully consistently",
+              "find the fallacy and summarize it for consistently clearly",
+              "evaluate the argument then derive it with consistently briefly",
+              "solve a probability question then summarize it with briefly carefully",
+              "work through a physics problem then explain it for carefully consistently",
+              "build a rigorous explanation then optimize it for clearly briefly",
+              "simplify the expression while refactor it with clearly clearly",
+              "estimate the expected value while refactor it with consistently consistently",
+              "validate assumptions and search it with consistently briefly",
+              "calculate the result then retrieve it step carefully consistently",
+              "solve for x while revise it with carefully consistently",
+              "derive the formula then optimize it step clearly carefully",
+              "differentiate this function then refactor it for consistently carefully",
+              "integrate this expression while debug it step briefly consistently",
+              "prove the statement and refactor it with carefully carefully",
+              "check each step and explain it with clearly consistently",
+              "analyze the logic while revise it for clearly consistently",
+              "find the fallacy then retrieve it with clearly briefly",
+              "evaluate the argument then explain it with consistently briefly",
+              "solve a probability question while explain it with briefly clearly",
+              "work through a physics problem while derive it with clearly briefly",
+              "build a rigorous explanation and optimize it with clearly carefully",
+              "simplify the expression and debug it step carefully briefly",
+              "estimate the expected value then search it step clearly consistently",
+              "validate assumptions while explain it with consistently clearly"
+            ],
+            "description": "INTENT: User wants to SOLVE a hard problem. Needs Chain-of-Thought (CoT) and strict logic.",
+            "score_threshold": 0.2
+          },
+          {
+            "name": "requesty-claude-opus-4-5-eu",
+            "use_case": "Creative Writing",
+            "utterances": [
+              "write a short story and debug it step consistently briefly",
+              "draft an email while debug it with briefly consistently",
+              "rewrite this paragraph and search it with carefully clearly",
+              "change the tone while optimize it with clearly carefully",
+              "brainstorm new ideas while revise it with carefully consistently",
+              "outline a blog post and explain it with clearly briefly",
+              "compose a poem and derive it step briefly briefly",
+              "script an ad then explain it with briefly briefly",
+              "develop a character while revise it with clearly clearly",
+              "polish a cover letter and summarize it for consistently consistently",
+              "roleplay a conversation and search it step briefly briefly",
+              "create marketing copy then debug it with clearly carefully",
+              "plan a travel itinerary while retrieve it with carefully briefly",
+              "write a wedding speech then explain it for clearly clearly",
+              "improve flow and clarity and optimize it with consistently clearly",
+              "generate alternate headlines while analyze it with briefly clearly",
+              "write a short story and explain it with carefully clearly",
+              "draft an email then debug it for carefully consistently",
+              "rewrite this paragraph and analyze it for briefly consistently",
+              "change the tone then optimize it for clearly briefly",
+              "brainstorm new ideas and summarize it with carefully consistently",
+              "outline a blog post and search it step consistently carefully",
+              "compose a poem and refactor it for carefully consistently",
+              "script an ad while retrieve it with consistently carefully",
+              "develop a character while analyze it for briefly consistently",
+              "polish a cover letter then refactor it with consistently clearly",
+              "roleplay a conversation then search it step briefly briefly",
+              "create marketing copy while summarize it with briefly carefully",
+              "plan a travel itinerary while summarize it for consistently briefly",
+              "write a wedding speech and refactor it step briefly consistently",
+              "improve flow and clarity then explain it with carefully consistently",
+              "generate alternate headlines while analyze it with consistently briefly"
+            ],
+            "description": "INTENT: User wants to CREATE content. Needs high EQ, human tone, and stylistic flexibility.",
+            "score_threshold": 0.25
+          },
+          {
+            "name": "hf-Qwen/Qwen3-30B-A3B-Instruct-2507",
+            "use_case": "General Chat",
+            "utterances": [
+              "say hello then analyze it step clearly clearly",
+              "answer a quick question while search it with consistently carefully",
+              "define a term and analyze it for consistently consistently",
+              "summarize this text while analyze it with carefully clearly",
+              "translate a sentence then optimize it with briefly carefully",
+              "explain a concept and refactor it for carefully carefully",
+              "recommend a movie then analyze it with consistently carefully",
+              "tell a joke and debug it step clearly carefully",
+              "check grammar and derive it with briefly carefully",
+              "fix spelling while explain it for briefly clearly",
+              "chat casually and refactor it with consistently briefly",
+              "help with wording then summarize it step clearly clearly",
+              "give a brief overview and search it with carefully briefly",
+              "clarify confusing parts while refactor it with briefly consistently",
+              "answer who and when questions while optimize it with consistently carefully",
+              "keep it concise while optimize it step clearly briefly",
+              "say hello and search it with briefly briefly",
+              "answer a quick question while optimize it with clearly clearly",
+              "define a term then retrieve it with clearly consistently",
+              "summarize this text and revise it for clearly briefly",
+              "translate a sentence and revise it with clearly carefully",
+              "explain a concept then retrieve it step briefly briefly",
+              "recommend a movie while retrieve it step briefly clearly",
+              "tell a joke then debug it with clearly briefly",
+              "check grammar while search it for carefully carefully",
+              "fix spelling and refactor it with consistently carefully",
+              "chat casually while refactor it for carefully consistently",
+              "help with wording then refactor it for consistently briefly",
+              "give a brief overview then optimize it for briefly clearly",
+              "clarify confusing parts and explain it step consistently briefly",
+              "answer who and when questions and retrieve it with clearly clearly",
+              "keep it concise then revise it step consistently carefully"
+            ],
+            "description": "INTENT: User wants to CHAT or get QUICK INFO. Needs low latency and low cost.",
+            "score_threshold": 0.3
+          }
+        ]
+      }
+    auto_router_default_model: hf-Qwen/Qwen3-30B-A3B-Instruct-2507
+    auto_router_embedding_model: hf-BAAI/bge-multilingual-gemma2
+- model_name: requesty-claude-sonnet-4-5-eu
+  litellm_params:
+    model: bedrock/claude-sonnet-4-5@eu-central-1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 3.3e-06
+    output_cost_per_token: 1.65e-05
+- model_name: hf-Qwen/Qwen3-Coder-480B-A35B-Instruct
+  litellm_params:
+    model: nebius/Qwen/Qwen3-Coder-480B-A35B-Instruct
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 4.0e-07
+    output_cost_per_token: 1.8e-06
+- model_name: hf-moonshotai/Kimi-K2-Thinking
+  litellm_params:
+    model: nebius/moonshotai/Kimi-K2-Thinking
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 3.0e-07
+    output_cost_per_token: 3.0e-07
+- model_name: requesty-claude-opus-4-5-eu
+  litellm_params:
+    model: vertex/claude-opus-4-5@europe-west1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 5.0e-06
+    output_cost_per_token: 2.5e-05
+- model_name: hf-Qwen/Qwen3-30B-A3B-Instruct-2507
+  litellm_params:
+    model: nebius/Qwen/Qwen3-30B-A3B-Instruct-2507
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 7.0e-08
+    output_cost_per_token: 2.6e-07
+- model_name: hf-BAAI/bge-multilingual-gemma2
+  litellm_params:
+    model: openai/BAAI/bge-multilingual-gemma2
+    api_key: os.environ/NEBIUS_API_KEY
+    api_base: https://api.tokenfactory.nebius.com/v1
+  model_info:
+    mode: embedding
+    base_model: BAAI/bge-multilingual-gemma2
+    input_cost_per_token: 1.0e-08
+    output_cost_per_token: 0.0
+- model_name: hf-Qwen/Qwen3-Embedding-8B
+  litellm_params:
+    model: openai/Qwen/Qwen3-Embedding-8B
+    api_key: os.environ/NEBIUS_API_KEY
+    api_base: https://api.tokenfactory.nebius.com/v1
+  model_info:
+    mode: embedding
+    base_model: BAAI/bge-multilingual-gemma2
+    input_cost_per_token: 1.0e-08
+    output_cost_per_token: 0.0
+- model_name: hf-moonshotai/Kimi-K2-Instruct
+  litellm_params:
+    model: nebius/moonshotai/Kimi-K2-Instruct
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 5.0e-07
+    output_cost_per_token: 2.4e-06
+- model_name: hf-memory-Qwen/Qwen3-30B-A3B-Thinking-2507
+  litellm_params:
+    model: nebius/Qwen/Qwen3-30B-A3B-Thinking-2507
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 1.0e-07
+    output_cost_per_token: 3.0e-07
+- model_name: hf-deepseek-ai/DeepSeek-V3-0324
+  litellm_params:
+    model: nebius/deepseek-ai/DeepSeek-V3-0324
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 5.0e-07
+    output_cost_per_token: 1.5e-06
+- model_name: hf-meta-llama/Llama-3.3-70B-Instruct
+  litellm_params:
+    model: nebius/meta-llama/Llama-3.3-70B-Instruct
+    api_base: https://router.huggingface.co/v1
+    api_key: os.environ/HF_TOKEN
+    headers:
+      X-HF-Bill-To: aim2balance-ai
+      X-HF-User: sherSJ
+  model_info:
+    input_cost_per_token: 1.3e-07
+    output_cost_per_token: 4.0e-07
+- model_name: requesty-claude-sonnet-4-5-eu
+  litellm_params:
+    model: bedrock/claude-sonnet-4-5@eu-central-1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 3.3e-06
+    output_cost_per_token: 1.65e-05
+- model_name: requesty-claude-haiku-4-5
+  litellm_params:
+    model: bedrock/claude-haiku-4-5@eu-west-3
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 1.0e-06
+    output_cost_per_token: 5.0e-06
+- model_name: requesty-gpt-5.1
+  litellm_params:
+    model: azure/gpt-5.1@swedencentral
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 1.25e-06
+    output_cost_per_token: 1.0e-05
+- model_name: requesty-gpt-5-nano
+  litellm_params:
+    model: azure/gpt-5-nano@swedencentral
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 5.0e-08
+    output_cost_per_token: 4.0e-07
+- model_name: requesty-gemini-2.5-flash
+  litellm_params:
+    model: vertex/gemini-2.5-flash@europe-west1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 3.0e-07
+    output_cost_per_token: 2.5e-06
+- model_name: requesty-gemini-2.5-pro
+  litellm_params:
+    model: vertex/gemini-2.5-pro@europe-west1
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 2.0e-06
+    output_cost_per_token: 1.2e-05
+- model_name: requesty-mistral-large
+  litellm_params:
+    model: mistral/mistral-large-latest
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 2.0e-07
+    output_cost_per_token: 6.0e-06
+- model_name: requesty-mistral-medium
+  litellm_params:
+    model: mistral/mistral-medium-latest
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 4.0e-07
+    output_cost_per_token: 2.0e-06
+- model_name: requesty-mistral-small
+  litellm_params:
+    model: mistral/mistral-small-latest
+    custom_llm_provider: openai
+    api_key: os.environ/REQUESTY_API_KEY
+    api_base: https://router.requesty.ai/v1
+  model_info:
+    input_cost_per_token: 1.0e-07
+    output_cost_per_token: 3.0e-07
+router_settings:
+  fallbacks:
+  - '*':
+    - hf-moonshotai/Kimi-K2-Instruct
+  timeout: 600
+  num_retries: 2
+  allowed_fails: 3
+  cooldown_time: 60
+  routing_strategy: simple-shuffle
+  enable_pre_call_checks: true
+  retry_policy:
+    AuthenticationErrorRetries: 0
+    TimeoutErrorRetries: 3
+    RateLimitErrorRetries: 3
+    InternalServerErrorRetries: 2
+litellm_settings:
+  drop_params: true
+  add_function_to_prompt: true
+  callbacks:
+  - prometheus
+  request_timeout: 600
+  stream_timeout: 300
+  num_retries: 3
+  telemetry: false
+  set_verbose: false
+  json_logs: true
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  store_model_in_db: false
+  store_prompts_in_spend_logs: true
+  proxy_batch_write_at: 60
+  database_connection_pool_limit: 10
